@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Successful</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="success-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <h2>Registration Successful! 🎉</h2>
+    <div class="success-message">
+      <p><i class="fas fa-graduation-cap"></i> Thank you for registering for the workshop!</p>
+      <p><i class="fas fa-envelope"></i> A confirmation email has been sent to your registered email address.</p>
+      <p><i class="fas fa-calendar-alt"></i> Workshop details will be shared 24 hours before the event.</p>
+    </div>
+    
+    <div class="next-steps">
+      <h3><i class="fas fa-list-check"></i> What's Next?</h3>
+      <ul>
+        <li><i class="fas fa-check"></i> Check your email for confirmation</li>
+        <li><i class="fas fa-check"></i> Join our WhatsApp group for updates</li>
+        <li><i class="fas fa-check"></i> Prepare your development environment</li>
+        <li><i class="fas fa-check"></i> Bring your laptop and charger</li>
+      </ul>
+    </div>
+    
+    <div class="action-buttons">
+      <a href="{{ url_for('register') }}" class="btn-primary">
+        <i class="fas fa-user-plus"></i> Register Another Participant
+      </a>
+      <a href="{{ url_for('login') }}" class="btn-secondary">
+        <i class="fas fa-sign-in-alt"></i> Back to Login
+      </a>
+    </div>
+  </div>
+  
+  <script>
+    // Add celebration animation
+    setTimeout(() => {
+      document.querySelector('.success-icon').style.transform = 'scale(1.1)';
+      setTimeout(() => {
+        document.querySelector('.success-icon').style.transform = 'scale(1)';
+      }, 200);
+    }, 500);
+  </script>
+</body>
+</html>

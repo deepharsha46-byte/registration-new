@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Workshop Registration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h2><i class="fas fa-sign-in-alt"></i> Welcome Back!</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST">
+      <div class="input-group">
+        <input type="email" name="email" placeholder="Email Address" required>
+      </div>
+      
+      <div class="input-group">
+        <input type="password" name="password" placeholder="Password" required>
+      </div>
+      
+      <button type="submit"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Don't have an account? Register here</a>
+    </form>
+  </div>
+</body>
+</html>
